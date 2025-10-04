@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+actor Guest
+actor Receptionist
+actor Manager
+actor "Payment Gateway" as PG
+actor Housekeeping
+
+package "Hotel Booking System" {
+  usecase "Tìm phòng / Xem chi tiết" as UC_FindRoom
+  usecase "Đặt phòng online (Booking)" as UC_Book
+  usecase "Thanh toán online" as UC_Pay
+  usecase "Check-in" as UC_Checkin
+  usecase "Check-out" as UC_Checkout
+  usecase "Quản lý phòng & giá" as UC_ManageRooms
+  usecase "Quản lý đặt phòng (Lễ tân)" as UC_ManageResv
+  usecase "Công việc buồng phòng" as UC_Housekeeping
+  usecase "Báo cáo doanh thu" as UC_Report
+}
+
+Guest --> UC_FindRoom
+Guest --> UC_Book
+Guest --> UC_Pay
+Receptionist --> UC_Checkin
+Receptionist --> UC_Checkout
+Receptionist --> UC_ManageResv
+Manager --> UC_ManageRooms
+Manager --> UC_Report
+Housekeeping --> UC_Housekeeping
+UC_Book .> UC_FindRoom : <<include>>
+UC_Pay .> UC_Book : <<extend>>
+PG <-- UC_Pay
+
+@enduml

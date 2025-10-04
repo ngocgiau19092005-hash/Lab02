@@ -1,0 +1,26 @@
+@startuml
+actor Receptionist
+participant "FrontDesk App" as FD
+participant "Reservation Service" as Resv
+participant "Room Inventory" as Rooms
+participant "Payment Service" as Pay
+participant "Housekeeping" as HK
+
+== Check-in ==
+Receptionist -> FD: Tìm mã đặt phòng
+FD -> Resv: getReservation(resvId)
+Resv --> FD: reservation + guest info
+Receptionist -> FD: Check-in -> assign actual Room
+FD -> Rooms: setRoomStatus(roomId, OCCUPIED)
+Rooms --> FD: OK
+FD -> Resv: updateStatus(CheckedIn)
+
+== Check-out ==
+Receptionist -> FD: Initiate check-out
+FD -> Resv: calculateCharges(resvId)
+Resv --> FD: totalAmount
+Receptionist -> Pay: takePayment(amount)
+Pay --> FD: paymentResult
+FD -> Resv: updateStatus(CheckedOut)
+FD -> HK: mark room for cleaning
+@enduml
